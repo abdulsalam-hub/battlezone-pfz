@@ -28,11 +28,11 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Current milestone
 
-Prototype 09 adds obstacle-aware enemy navigation. Bots use a lightweight visibility-graph route planner to move around the main building rectangles, with collision checks and safer spawn placement. Existing cover-aware shooting, enemy line of sight, grenades, pickups and the shrinking safe zone remain in place. The game remains single-player and browser-based.
+Prototype 10 adds tactical enemy cover behaviour. When the player fires and a bot has a clear view of the player, it searches for a nearby position behind a main building, routes there using the existing visibility-graph planner, and briefly holds cover. Bots avoid cover positions already claimed by nearby living teammates, and the minimap marks bots taking or holding cover in amber. Existing weapons, grenades, enemy classes, pickups, line-of-sight checks and the shrinking safe zone remain in place.
 
 ## Known limitations
 
-- Enemy navigation uses a lightweight visibility graph around the main building rectangles, not a full navmesh or dynamic pathfinding system; bots can still hesitate if crowded or forced into unusual positions.
-- Cover checks use the main building meshes for bullets and grenade blast damage. Smaller crates, barrels and trees are not full ballistic cover. Grenades still do not physically collide with building geometry while travelling.
+- Enemy navigation and cover selection use lightweight geometry around the main building rectangles, not a full navmesh or tactical perception system; bots can still hesitate, choose imperfect cover or bunch up in unusual situations.
+- Tactical cover positions are selected around main buildings only. Smaller crates, barrels and trees are not full ballistic cover. Grenades still do not physically collide with building geometry while travelling.
 - This is not online multiplayer. A future multiplayer version needs a dedicated authoritative server or a separate networking backend for movement, hit validation, matchmaking and anti-cheat.
 - Browser performance and touch controls vary by device. Test on target Android phones and desktop browsers before treating a milestone as stable.
