@@ -28,7 +28,7 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Current milestone
 
-Prototype 10 adds tactical enemy cover behaviour. When the player fires and a bot has a clear view of the player, it searches for a nearby position behind a main building, routes there using the existing visibility-graph planner, and briefly holds cover. Bots avoid cover positions already claimed by nearby living teammates, and the minimap marks bots taking or holding cover in amber. Existing weapons, grenades, enemy classes, pickups, line-of-sight checks and the shrinking safe zone remain in place.
+Prototype 11 adds basic cover peeking and flanking on top of Prototype 10's tactical cover behaviour. After reaching a protected building position, a bot briefly moves toward a lateral peek point, can fire when its line of sight opens, then returns to its cover anchor. After leaving cover, nearby bots can choose a side-offset approach point to vary their attack angle. Existing weapons, grenades, enemy classes, pickups, line-of-sight checks, minimap indicators and the shrinking safe zone remain in place.
 
 ## Known limitations
 
