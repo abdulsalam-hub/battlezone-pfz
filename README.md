@@ -16,8 +16,8 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Controls
 
-- PC: WASD move, mouse look, Shift sprint, C crouch, left-click fire, right-click aim, R reload, E collect, G throw grenade, 1/2 switch weapon.
-- Touch: left joystick to move, drag the right side to look, FIRE, AIM and R buttons.
+- PC: WASD move, mouse look, Shift sprint, C crouch, left-click fire (hold for VX-9 automatic fire), right-click aim, R reload, E collect, G throw grenade, 1/2/3 switch weapons.
+- Touch: left joystick to move, drag the right side to look, FIRE, AIM, R and SWAP buttons.
 - Match: eliminate all hostile bots before the five-minute clock expires and stay inside the contracting safe area.
 
 ## Dependencies and licenses
@@ -28,11 +28,14 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Current milestone
 
-Prototype 11 adds basic cover peeking and flanking on top of Prototype 10's tactical cover behaviour. After reaching a protected building position, a bot briefly moves toward a lateral peek point, can fire when its line of sight opens, then returns to its cover anchor. After leaving cover, nearby bots can choose a side-offset approach point to vary their attack angle. Existing weapons, grenades, enemy classes, pickups, line-of-sight checks, minimap indicators and the shrinking safe zone remain in place.
+Prototype 12 focuses on combat polish and a richer battlefield while keeping the original browser prototype lightweight and dependency-free beyond Three.js. The weapon roster now includes the VX-9 assault rifle, P9 sidearm and SR-7 marksman rifle, each with its own magazine/reserve ammunition, damage, fire interval, spread, recoil and reload timing. Holding fire operates the VX-9 automatic mode; the sidearm and marksman rifle are tap-fired. Aiming and crouching tighten shot spread, while sprinting increases it. Hit markers, impact flashes, muzzle flash, a damage vignette and bot flinch improve combat feedback.
+
+Bots use class-based accuracy, react to hits with temporary suppression, and are prompted to reconsider cover after taking fire. Generated field-kit palettes, helmets and armour details make Scout, Rifleman and Brute silhouettes easier to distinguish. The arena now includes generated soil patches, grass tufts and rock clusters to break up the flat ground. All added terrain geometry and character variations are procedural; no third-party character or weapon art was downloaded.
 
 ## Known limitations
 
-- Enemy navigation and cover selection use lightweight geometry around the main building rectangles, not a full navmesh or tactical perception system; bots can still hesitate, choose imperfect cover or bunch up in unusual situations.
-- Tactical cover positions are selected around main buildings only. Smaller crates, barrels and trees are not full ballistic cover. Grenades still do not physically collide with building geometry while travelling.
+- Weapon handling is still an arcade-style hitscan approximation. There is no ballistic bullet drop, penetration simulation, weapon attachment system or physical magazine animation.
+- Bot suppression and accuracy are lightweight state adjustments, not a full tactical perception or animation system. Navigation and cover selection still use the existing geometry-based planner.
+- Procedural grass, soil and rocks are visual dressing only and do not affect player or bot collision. The main buildings remain the primary ballistic cover.
 - This is not online multiplayer. A future multiplayer version needs a dedicated authoritative server or a separate networking backend for movement, hit validation, matchmaking and anti-cheat.
 - Browser performance and touch controls vary by device. Test on target Android phones and desktop browsers before treating a milestone as stable.
