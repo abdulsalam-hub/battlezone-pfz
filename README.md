@@ -17,7 +17,7 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 ## Controls
 
 - PC: WASD move, mouse look, Shift sprint, C crouch, left-click fire (hold for VX-9 automatic fire), right-click aim, R reload, E collect, G throw grenade, 1/2/3 switch weapons.
-- Touch: left joystick to move, drag the right side to look, FIRE, AIM, R and SWAP buttons.
+- Touch: left joystick to move, drag the right side to look, FIRE, AIM, R, SWAP and contextual PICKUP buttons.
 - Match: eliminate all hostile bots before the five-minute clock expires and stay inside the contracting safe area.
 
 ## Dependencies and licenses
@@ -28,14 +28,13 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Current milestone
 
-Prototype 12 focuses on combat polish and a richer battlefield while keeping the original browser prototype lightweight and dependency-free beyond Three.js. The weapon roster now includes the VX-9 assault rifle, P9 sidearm and SR-7 marksman rifle, each with its own magazine/reserve ammunition, damage, fire interval, spread, recoil and reload timing. Holding fire operates the VX-9 automatic mode; the sidearm and marksman rifle are tap-fired. Aiming and crouching tighten shot spread, while sprinting increases it. Hit markers, impact flashes, muzzle flash, a damage vignette and bot flinch improve combat feedback.
-
-Bots use class-based accuracy, react to hits with temporary suppression, and are prompted to reconsider cover after taking fire. Generated field-kit palettes, helmets and armour details make Scout, Rifleman and Brute silhouettes easier to distinguish. The arena now includes generated soil patches, grass tufts and rock clusters to break up the flat ground. All added terrain geometry and character variations are procedural; no third-party character or weapon art was downloaded.
+Prototype 13 adds a field-loot loop to the single-player arena. Supply crates have distinct colour-coded silhouettes for ammunition, armour, medical kits and frag grenades. Walk within pickup range to see a contextual E prompt and collect with E on PC or PICKUP on touch devices. Enemy eliminations can drop a randomized supply crate; the minimap marks nearby field supplies. Dropped crates are cleared between rounds, while the original fixed starting supplies are restored. Ammo, armour, health and grenade capacity are capped to prevent unlimited stockpiling.
 
 ## Known limitations
 
-- Weapon handling is still an arcade-style hitscan approximation. There is no ballistic bullet drop, penetration simulation, weapon attachment system or physical magazine animation.
-- Bot suppression and accuracy are lightweight state adjustments, not a full tactical perception or animation system. Navigation and cover selection still use the existing geometry-based planner.
-- Procedural grass, soil and rocks are visual dressing only and do not affect player or bot collision. The main buildings remain the primary ballistic cover.
-- This is not online multiplayer. A future multiplayer version needs a dedicated authoritative server or a separate networking backend for movement, hit validation, matchmaking and anti-cheat.
+- Loot drops are random and are not yet governed by rarity, inventory slots, weight or equipment compatibility.
+- Supply crates are simple procedural geometry and are visual/interaction objects, not a full inventory interface.
+- Weapon handling remains an arcade-style hitscan approximation; bots use lightweight tactical state adjustments.
+- Procedural grass, soil and rocks are visual dressing only and do not affect collision.
+- This is not online multiplayer. A future multiplayer version needs a dedicated authoritative server or separate networking backend for movement, hit validation, matchmaking and anti-cheat.
 - Browser performance and touch controls vary by device. Test on target Android phones and desktop browsers before treating a milestone as stable.
