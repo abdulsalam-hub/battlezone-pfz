@@ -28,6 +28,8 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Current milestone
 
+Prototype 16 adds a procedural 3D operator inspection model to the pre-deployment loadout screen. The model is generated from original Three.js primitives at runtime and can be rotated by dragging the preview. It displays the selected operator uniform colours, helmet, armour vest, equipment pouches and backpack. The model preview shares the existing WebGL renderer through a viewport/scissor region, avoiding a second WebGL context. No external model files, paid services or additional dependencies are used. The previous Prototype 15 loadout effects and browser-local save remain in place.
+
 Prototype 15 adds a pre-deployment operator loadout that is saved in the browser's local storage on the current device:
 
 - **Operator skin:** Forest, Dust or Slate. The choice changes the visible first-person sleeve material; these are simple original procedural colours, not imported skins.
@@ -41,7 +43,7 @@ The selected loadout is applied at deployment. Armour pickups and the field-kit 
 
 - Loadout preferences are stored locally in the browser, not on a server or player account.
 - Helmet protection currently reduces all incoming damage by 10%; separate head-hit detection and helmet durability are not implemented.
-- Equipment is represented by first-person sleeve colours and gameplay modifiers. Full 3D operator models, visible helmet/vest/backpack meshes and character preview are future work.
+- The full 3D operator is currently a pre-match inspection model; the live FPS camera still uses first-person arms and does not switch to a third-person body view.
 - Backpack capacity applies equally to medical kits and armour plates; item weight, different inventory grids and attachment compatibility are not implemented.
 - Ammo pickups still replenish the currently equipped weapon's reserve immediately; ammo type selection and per-weapon loot matching are not implemented.
 - Loot drops remain random and are not governed by rarity or a loot table editor.
