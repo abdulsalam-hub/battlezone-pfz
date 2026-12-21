@@ -28,11 +28,21 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Current milestone
 
-Prototype 14 adds a tactical field inventory to the existing field-loot loop. Medical kits and armour plates are now stored rather than applied immediately, with three slots available for each item type. Press 4 to consume a medical kit (+45 health) or 5 to use an armour plate (+40 armour); mobile players can use the MED and PLATE buttons. Items cannot be consumed when the relevant health/armour value is already full, and stored items reset at the start of each match. Ammunition and frag grenade pickups continue to replenish their respective reserves immediately. The inventory is deliberately lightweight and uses the existing HUD rather than a separate full-screen menu.
+Prototype 15 adds a pre-deployment operator loadout that is saved in the browser's local storage on the current device:
+
+- **Operator skin:** Forest, Dust or Slate. The choice changes the visible first-person sleeve material; these are simple original procedural colours, not imported skins.
+- **Helmet:** Standard or Ballistic. The Ballistic helmet reduces incoming damage by 10%.
+- **Armour vest:** Light starts with 90 maximum armour and gives an 8% movement boost; Standard starts with 100 maximum armour and normal movement; Reinforced starts with 125 maximum armour but reduces movement speed by 6%.
+- **Backpack:** Compact carries up to 2 medical kits and 2 armour plates; Field carries 3 of each; Ranger carries 4 of each.
+
+The selected loadout is applied at deployment. Armour pickups and the field-kit HUD use the selected backpack and vest capacities. These choices reset neither the user's saved preferences nor the previous field-loot and consumable systems. The browser-only save is local to that browser/device; it is not a cross-device account.
 
 ## Known limitations
 
-- The field kit currently stores only medical kits and armour plates; there are no backpack tiers, weight limits, attachment slots or equipment compatibility rules.
+- Loadout preferences are stored locally in the browser, not on a server or player account.
+- Helmet protection currently reduces all incoming damage by 10%; separate head-hit detection and helmet durability are not implemented.
+- Equipment is represented by first-person sleeve colours and gameplay modifiers. Full 3D operator models, visible helmet/vest/backpack meshes and character preview are future work.
+- Backpack capacity applies equally to medical kits and armour plates; item weight, different inventory grids and attachment compatibility are not implemented.
 - Ammo pickups still replenish the currently equipped weapon's reserve immediately; ammo type selection and per-weapon loot matching are not implemented.
 - Loot drops remain random and are not governed by rarity or a loot table editor.
 - Supply crates are procedural geometry; weapon handling is still an arcade-style hitscan approximation and bots use lightweight tactical state adjustments.
