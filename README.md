@@ -28,13 +28,14 @@ This is a static, single-file prototype: no `npm install` or build step is requi
 
 ## Current milestone
 
-Prototype 13 adds a field-loot loop to the single-player arena. Supply crates have distinct colour-coded silhouettes for ammunition, armour, medical kits and frag grenades. Walk within pickup range to see a contextual E prompt and collect with E on PC or PICKUP on touch devices. Enemy eliminations can drop a randomized supply crate; the minimap marks nearby field supplies. Dropped crates are cleared between rounds, while the original fixed starting supplies are restored. Ammo, armour, health and grenade capacity are capped to prevent unlimited stockpiling.
+Prototype 14 adds a tactical field inventory to the existing field-loot loop. Medical kits and armour plates are now stored rather than applied immediately, with three slots available for each item type. Press 4 to consume a medical kit (+45 health) or 5 to use an armour plate (+40 armour); mobile players can use the MED and PLATE buttons. Items cannot be consumed when the relevant health/armour value is already full, and stored items reset at the start of each match. Ammunition and frag grenade pickups continue to replenish their respective reserves immediately. The inventory is deliberately lightweight and uses the existing HUD rather than a separate full-screen menu.
 
 ## Known limitations
 
-- Loot drops are random and are not yet governed by rarity, inventory slots, weight or equipment compatibility.
-- Supply crates are simple procedural geometry and are visual/interaction objects, not a full inventory interface.
-- Weapon handling remains an arcade-style hitscan approximation; bots use lightweight tactical state adjustments.
+- The field kit currently stores only medical kits and armour plates; there are no backpack tiers, weight limits, attachment slots or equipment compatibility rules.
+- Ammo pickups still replenish the currently equipped weapon's reserve immediately; ammo type selection and per-weapon loot matching are not implemented.
+- Loot drops remain random and are not governed by rarity or a loot table editor.
+- Supply crates are procedural geometry; weapon handling is still an arcade-style hitscan approximation and bots use lightweight tactical state adjustments.
 - Procedural grass, soil and rocks are visual dressing only and do not affect collision.
 - This is not online multiplayer. A future multiplayer version needs a dedicated authoritative server or separate networking backend for movement, hit validation, matchmaking and anti-cheat.
 - Browser performance and touch controls vary by device. Test on target Android phones and desktop browsers before treating a milestone as stable.
